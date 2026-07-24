@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cá Tra Ngon Lành — Xuất khẩu cá tra đông lạnh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:      #0B3B53;   /* deep river navy — headers, nav, footer */
+    --deep-2:    #0E4A66;   /* lighter navy for gradients/hover */
+    --teal:      #1B8A93;   /* fresh water teal — links, icons */
+    --ice:       #F3F8F9;   /* page background */
+    --frost:     #E3EFF1;   /* card background */
+    --gold:      #E2A335;   /* sunrise gold — CTAs, accents */
+    --ink:       #142A30;   /* body text */
+    --ink-soft:  #4E6870;   /* secondary text */
+    --line:      #CBDEE1;   /* hairline borders */
+    --white:     #FFFFFF;
+
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--ice);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  button, input, textarea, select{ font-family:inherit; font-size:inherit; color:inherit; }
+
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 24px; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(11,59,83,0.96);
+    backdrop-filter:blur(6px);
+    color:var(--white);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:1160px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--display); font-weight:600; font-size:1.28rem; letter-spacing:0.01em;
+  }
+  .logo-mark{
+    width:34px; height:34px; flex:0 0 auto;
+  }
+  .logo small{
+    display:block; font-family:var(--body); font-weight:500; font-size:0.62rem;
+    letter-spacing:0.16em; text-transform:uppercase; color:#9FC7CE; margin-top:1px;
+  }
+  nav.primary-nav ul{ display:flex; gap:2px; }
+  nav.primary-nav a{
+    display:block; padding:10px 16px; font-size:0.92rem; font-weight:500;
+    border-radius:6px; transition:background 0.15s ease, color 0.15s ease;
+    color:#D8E9EC;
+  }
+  nav.primary-nav a:hover{ background:rgba(255,255,255,0.08); color:var(--white); }
+  nav.primary-nav a.active{ background:rgba(255,255,255,0.14); color:var(--white); }
+  .header-cta{
+    background:var(--gold); color:var(--deep); font-weight:700; font-size:0.88rem;
+    padding:10px 20px; border-radius:6px; white-space:nowrap;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .header-cta:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(226,163,53,0.35); }
+
+  .menu-toggle{ display:none; background:none; border:0; color:var(--white); cursor:pointer; padding:6px; }
+  .menu-toggle svg{ width:26px; height:26px; }
+
+  /* ---------- Sections generic ---------- */
+  main section{ display:none; }
+  main section.active{ display:block; }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--teal); font-weight:500; margin-bottom:14px; display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background:var(--teal); display:inline-block; }
+
+  h1,h2,h3{ font-family:var(--display); color:var(--deep); line-height:1.12; }
+  h2{ font-size:clamp(1.7rem, 3vw, 2.3rem); font-weight:600; }
+  .section-pad{ padding:76px 0; }
+  .section-head{ max-width:600px; margin-bottom:44px; }
+  .section-head p{ color:var(--ink-soft); margin-top:12px; font-size:1.02rem; }
+
+  /* wave divider — river motif */
+  .wave{ display:block; width:100%; height:auto; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(160deg, var(--deep) 0%, var(--deep-2) 55%, #12586F 100%);
+    color:var(--white); position:relative; overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1160px; margin:0 auto; padding:88px 24px 64px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+    position:relative; z-index:2;
+  }
+  .hero h1{
+    color:var(--white); font-size:clamp(2.3rem, 4.6vw, 3.4rem); font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{ font-style:italic; color:var(--gold); font-weight:500; }
+  .hero p.lede{
+    margin-top:20px; font-size:1.08rem; color:#CFE4E8; max-width:480px;
+  }
+  .hero-actions{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; padding:13px 26px; border-radius:7px; font-weight:600; font-size:0.94rem;
+    transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    border:1px solid transparent; cursor:pointer;
+  }
+  .btn-primary{ background:var(--gold); color:var(--deep); }
+  .btn-primary:hover{ transform:translateY(-1px); box-shadow:0 8px 20px rgba(226,163,53,0.3); }
+  .btn-ghost{ border-color:rgba(255,255,255,0.4); color:var(--white); }
+  .btn-ghost:hover{ background:rgba(255,255,255,0.1); }
+
+  .hero-figure{
+    position:relative; border-radius:16px; overflow:hidden;
+    aspect-ratio:4/5; background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,0.14), transparent 55%),
+      linear-gradient(200deg, #0E4A66, #062434);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+  }
+  .hero-figure svg{ width:78%; }
+
+  /* cold chain signature strip */
+  .coldchain{ background:var(--deep-2); border-top:1px solid rgba(255,255,255,0.1); position:relative; z-index:2; }
+  .coldchain-inner{ max-width:1160px; margin:0 auto; padding:34px 24px 40px; }
+  .coldchain-label{
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:#8FBFC7; margin-bottom:22px;
+  }
+  .coldchain-track{ position:relative; }
+  .coldchain-line{ position:absolute; left:0; right:0; top:19px; height:2px; background:rgba(255,255,255,0.18); }
+  .coldchain-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; position:relative; }
+  .coldchain-step{ text-align:left; }
+  .coldchain-dot{
+    width:12px; height:12px; border-radius:50%; background:var(--gold); margin-bottom:14px;
+    box-shadow:0 0 0 5px rgba(226,163,53,0.18);
+  }
+  .coldchain-temp{ font-family:var(--mono); font-size:1.3rem; color:var(--white); font-weight:500; }
+  .coldchain-name{ font-size:0.86rem; color:#AECDD3; margin-top:4px; }
+
+  /* ---------- Trust bar / why us ---------- */
+  .trust-bar{ background:var(--white); border-bottom:1px solid var(--line); }
+  .trust-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+  }
+  .trust-item{
+    padding:28px 24px; text-align:center; border-right:1px solid var(--line);
+  }
+  .trust-item:last-child{ border-right:none; }
+  .trust-num{ font-family:var(--display); font-size:1.9rem; color:var(--deep); font-weight:600; }
+  .trust-cap{ font-size:0.86rem; color:var(--ink-soft); margin-top:4px; }
+
+  /* why-us cards */
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .why-card{
+    background:var(--white); border:1px solid var(--line); border-radius:12px; padding:30px 26px;
+  }
+  .why-icon{ width:38px; height:38px; color:var(--teal); margin-bottom:16px; }
+  .why-card h3{ font-size:1.12rem; font-weight:600; margin-bottom:8px; }
+  .why-card p{ color:var(--ink-soft); font-size:0.94rem; }
+
+  /* ---------- Product grid ---------- */
+  .product-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
+  .product-card{
+    background:var(--white); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .product-media{
+    aspect-ratio:16/9; background:linear-gradient(140deg,#DCEEF0,#B9DBDF);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .product-media svg{ width:44%; color:var(--deep); opacity:0.85; }
+  .product-tag{
+    position:absolute; top:14px; left:14px; background:var(--deep); color:var(--white);
+    font-size:0.7rem; font-weight:600; letter-spacing:0.04em; padding:5px 10px; border-radius:100px;
+  }
+  .product-body{ padding:24px 26px 26px; flex:1; display:flex; flex-direction:column; }
+  .product-body h3{ font-size:1.2rem; font-weight:600; }
+  .product-body p.desc{ color:var(--ink-soft); font-size:0.92rem; margin:8px 0 16px; }
+  .spec-table{ font-family:var(--mono); font-size:0.82rem; color:var(--ink); margin-top:auto; }
+  .spec-row{ display:flex; justify-content:space-between; padding:7px 0; border-top:1px solid var(--line); }
+  .spec-row span:first-child{ color:var(--ink-soft); }
+  .product-cta{ margin-top:18px; }
+
+  /* ---------- Blog ---------- */
+  .blog-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .blog-card{ background:var(--white); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .blog-media{ aspect-ratio:16/10; background:linear-gradient(150deg,#0E4A66,#1B8A93); }
+  .blog-body{ padding:20px 22px 24px; }
+  .blog-date{ font-family:var(--mono); font-size:0.72rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.06em; }
+  .blog-body h3{ font-size:1.05rem; margin-top:8px; font-weight:600; line-height:1.3; }
+  .blog-body p{ color:var(--ink-soft); font-size:0.88rem; margin-top:8px; }
+  .blog-read{ display:inline-block; margin-top:14px; font-size:0.86rem; font-weight:600; color:var(--teal); }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:48px; }
+  .contact-info h3{ font-size:1.1rem; margin-bottom:6px; }
+  .contact-list{ margin-top:24px; }
+  .contact-list li{ display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--line); }
+  .contact-list li:first-child{ border-top:none; }
+  .contact-list svg{ width:20px; height:20px; color:var(--teal); flex:0 0 auto; margin-top:2px; }
+  .contact-list strong{ display:block; font-size:0.92rem; }
+  .contact-list span{ display:block; color:var(--ink-soft); font-size:0.9rem; margin-top:2px; }
+  .map-box{
+    margin-top:24px; border-radius:12px; overflow:hidden; border:1px solid var(--line);
+    aspect-ratio:16/10; background:
+      repeating-linear-gradient(45deg, #E3EFF1, #E3EFF1 10px, #D7E9EB 10px, #D7E9EB 20px);
+    display:flex; align-items:center; justify-content:center; color:var(--ink-soft); font-size:0.86rem;
+  }
+
+  /* ---------- Forms ---------- */
+  .form-card{
+    background:var(--white); border:1px solid var(--line); border-radius:14px; padding:32px;
+  }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+  .form-row.full{ grid-template-columns:1fr; }
+  .field label{ display:block; font-size:0.85rem; font-weight:600; margin-bottom:7px; color:var(--deep); }
+  .field .req{ color:var(--gold); }
+  .field input, .field select, .field textarea{
+    width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:8px;
+    background:var(--ice); transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--teal); background:var(--white); outline:none;
+  }
+  .field textarea{ resize:vertical; min-height:96px; }
+  .form-submit{ display:flex; align-items:center; gap:16px; margin-top:8px; }
+  .form-note{ font-size:0.82rem; color:var(--ink-soft); }
+  .form-success{
+    display:none; margin-top:20px; padding:16px 18px; background:#E7F4E9; border:1px solid #BFE3C4;
+    border-radius:10px; color:#1F6B33; font-size:0.92rem; font-weight:500;
+  }
+  .form-success.show{ display:block; }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--deep); color:#BFDCE1; padding:52px 0 28px; margin-top:0; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; padding-bottom:32px; border-bottom:1px solid rgba(255,255,255,0.12); }
+  .footer-logo{ font-family:var(--display); font-size:1.2rem; color:var(--white); font-weight:600; }
+  .footer-grid p{ font-size:0.88rem; margin-top:10px; color:#9FC0C6; max-width:280px; }
+  .footer-grid h4{ color:var(--white); font-size:0.86rem; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:14px; }
+  .footer-grid li{ font-size:0.9rem; padding:5px 0; }
+  .footer-grid a:hover{ color:var(--white); }
+  .footer-bottom{ display:flex; justify-content:space-between; padding-top:22px; font-size:0.82rem; color:#87ADB3; flex-wrap:wrap; gap:10px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .hero-inner{ grid-template-columns:1fr; padding-top:48px; }
+    .hero-figure{ max-width:340px; margin:0 auto; }
+    .coldchain-steps{ grid-template-columns:repeat(2,1fr); row-gap:26px; }
+    .coldchain-line{ display:none; }
+    .trust-grid{ grid-template-columns:1fr; }
+    .trust-item{ border-right:none; border-bottom:1px solid var(--line); }
+    .trust-item:last-child{ border-bottom:none; }
+    .why-grid, .product-grid, .blog-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; gap:28px; }
+  }
+
+  @media (max-width: 760px){
+    nav.primary-nav{
+      position:fixed; inset:64px 0 0 0; background:var(--deep); padding:20px 24px;
+      transform:translateY(-110%); transition:transform 0.2s ease; z-index:90;
+    }
+    nav.primary-nav.open{ transform:translateY(0); }
+    nav.primary-nav ul{ flex-direction:column; gap:4px; }
+    nav.primary-nav a{ padding:14px 12px; font-size:1rem; }
+    .header-cta{ display:none; }
+    .menu-toggle{ display:inline-flex; }
+    .form-row{ grid-template-columns:1fr; }
+    .section-pad{ padding:52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo" data-nav="home">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="#E2A335" stroke-width="1.5"/>
+        <path d="M8 22c4-6 8-6 12 0s8 6 12 0" stroke="#E2A335" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8 16c4-5 8-5 12 0s8 5 12 0" stroke="#9FC7CE" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <span>Cá Tra Ngon Lành<small>Xuất khẩu thuỷ sản đông lạnh</small></span>
+    </a>
+
+    <nav class="primary-nav" id="primaryNav">
+      <ul>
+        <li><a href="#" data-nav="home" class="active">Trang chủ</a></li>
+        <li><a href="#" data-nav="products">Sản phẩm</a></li>
+        <li><a href="#" data-nav="blog">Thông tin</a></li>
+        <li><a href="#" data-nav="contact">Liên hệ</a></li>
+        <li><a href="#" data-nav="order">Đặt hàng</a></li>
+      </ul>
+    </nav>
+
+    <a href="#" class="header-cta" data-nav="order">Đặt hàng ngay</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= TRANG CHỦ ================= -->
+  <section id="home" class="active">
+
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow" style="color:#8FBFC7"><span style="color:#8FBFC7">Cá tra Việt Nam · đạt chuẩn xuất khẩu</span></p>
+          <h1>Từ dòng nước Mekong<br>đến bàn ăn <em>thế giới</em></h1>
+          <p class="lede">Cá Tra Ngon Lành nuôi trồng, sơ chế và cấp đông theo chuỗi lạnh khép kín — giữ trọn độ tươi từ ao nuôi đến cảng xuất, đạt chuẩn HACCP, BRC và ASC cho thị trường EU, Mỹ và châu Á.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary" data-nav="order">Yêu cầu báo giá</a>
+            <a href="#" class="btn btn-ghost" data-nav="products">Xem sản phẩm</a>
+          </div>
+        </div>
+        <div class="hero-figure">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 100c30-40 60-40 80 0s60 40 80 0" stroke="#3FA9B3" stroke-width="2" opacity="0.5"/>
+            <ellipse cx="100" cy="95" rx="70" ry="26" fill="#0E4A66" opacity="0.6"/>
+            <path d="M35 95c15-20 115-20 130 0-15 20-115 20-130 0z" fill="#1B8A93" opacity="0.85"/>
+            <path d="M35 95c15 12 115 12 130 0" stroke="#E2A335" stroke-width="1.4" opacity="0.7"/>
+            <circle cx="150" cy="90" r="3" fill="#F3F8F9"/>
+            <path d="M50 80c10-6 20-6 26 0" stroke="#F3F8F9" stroke-width="1.4" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="coldchain">
+        <div class="coldchain-inner">
+          <p class="coldchain-label">Hành trình chuỗi lạnh — kiểm soát nhiệt độ từng công đoạn</p>
+          <div class="coldchain-track">
+            <div class="coldchain-line"></div>
+            <div class="coldchain-steps">
+              <div class="coldchain-step">
+                <div class="coldchain-dot"></div>
+                <div class="coldchain-temp">28°C</div>
+                <div class="coldchain-name">Ao nuôi đạt chuẩn ASC</div>
+              </div>
+              <div class="coldchain-step">
+                <div class="coldchain-dot"></div>
+                <div class="coldchain-temp">4°C</div>
+                <div class="coldchain-name">Sơ chế &amp; phi lê</div>
+              </div>
+              <div class="coldchain-step">
+                <div class="coldchain-dot"></div>
+                <div class="coldchain-temp">−35°C</div>
+                <div class="coldchain-name">Cấp đông IQF</div>
+              </div>
+              <div class="coldchain-step">
+                <div class="coldchain-dot"></div>
+                <div class="coldchain-temp">−18°C</div>
+                <div class="coldchain-name">Bảo quản &amp; vận chuyển</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-bar">
+      <div class="wrap trust-grid">
+        <div class="trust-item"><div class="trust-num">12.000+</div><div class="trust-cap">tấn xuất khẩu / năm</div></div>
+        <div class="trust-item"><div class="trust-num">18</div><div class="trust-cap">quốc gia thị trường</div></div>
+        <div class="trust-item"><div class="trust-num">HACCP · BRC · ASC</div><div class="trust-cap">chứng nhận chất lượng</div></div>
+      </div>
+    </div>
+
+    <div class="section-pad">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Vì sao chọn chúng tôi</p>
+          <h2>Chất lượng kiểm soát từ vùng nuôi đến container</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 6 7 1-5 5 1.5 7L12 17l-6.5 4L7 14 2 9l7-1 3-6z"/></svg>
+            <h3>Vùng nuôi đạt chuẩn ASC</h3>
+            <p>Ao nuôi được kiểm soát mật độ, nguồn nước và thức ăn, truy xuất nguồn gốc theo từng lô cá.</p>
+          </div>
+          <div class="why-card">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>
+            <h3>Chuỗi lạnh khép kín</h3>
+            <p>Cấp đông IQF trong 4 giờ sau chế biến, giữ nguyên kết cấu và dinh dưỡng của thịt cá.</p>
+          </div>
+          <div class="why-card">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            <h3>Năng lực xuất khẩu ổn định</h3>
+            <p>Đội tàu container lạnh riêng, đảm bảo tiến độ giao hàng đúng hẹn tới hơn 18 quốc gia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SẢN PHẨM ================= -->
+  <section id="products">
+    <div class="section-pad wrap">
+      <div class="section-head">
+        <p class="eyebrow">Danh mục sản phẩm</p>
+        <h2>Cá tra đông lạnh — đa dạng quy cách</h2>
+        <p>Toàn bộ sản phẩm được cấp đông IQF, đóng gói chân không hoặc thùng carton theo yêu cầu khách hàng, kèm chứng nhận xuất xứ và kiểm định chất lượng.</p>
+      </div>
+
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-media">
+            <span class="product-tag">Bán chạy</span>
+            <svg viewBox="0 0 100 60" fill="none"><path d="M10 30c14-16 66-16 80 0-14 16-66 16-80 0z" stroke="currentColor" stroke-width="1.6"/><circle cx="72" cy="27" r="1.6" fill="currentColor"/></svg>
+          </div>
+          <div class="product-body">
+            <h3>Cá tra fillet trắng</h3>
+            <p class="desc">Phi lê không da, không xương, thịt trắng đồng đều, phù hợp thị trường EU và Mỹ.</p>
+            <div class="spec-table">
+              <div class="spec-row"><span>Kích cỡ</span><span>60–120 / 120–170 / 170–220g</span></div>
+              <div class="spec-row"><span>Đóng gói</span><span>10kg/thùng, IQF hoặc block</span></div>
+              <div class="spec-row"><span>Bảo quản</span><span>−18°C, HSD 24 tháng</span></div>
+            </div>
+            <a href="#" class="btn btn-primary product-cta" data-nav="order">Yêu cầu báo giá</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-media">
+            <svg viewBox="0 0 100 60" fill="none"><rect x="18" y="18" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="43" y="18" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="68" y="18" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="product-body">
+            <h3>Cá tra cắt khúc</h3>
+            <p class="desc">Cắt khúc đều, giữ nguyên xương giữa, thích hợp cho chế biến món kho, nấu canh.</p>
+            <div class="spec-table">
+              <div class="spec-row"><span>Kích cỡ</span><span>3–5cm / theo yêu cầu</span></div>
+              <div class="spec-row"><span>Đóng gói</span><span>1kg túi hút chân không</span></div>
+              <div class="spec-row"><span>Bảo quản</span><span>−18°C, HSD 18 tháng</span></div>
+            </div>
+            <a href="#" class="btn btn-primary product-cta" data-nav="order">Yêu cầu báo giá</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-media">
+            <svg viewBox="0 0 100 60" fill="none"><ellipse cx="50" cy="30" rx="34" ry="12" stroke="currentColor" stroke-width="1.6"/><path d="M50 18v24" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div class="product-body">
+            <h3>Cá tra nguyên con</h3>
+            <p class="desc">Cá nguyên con làm sạch, bỏ mang bỏ ruột, cấp đông nhanh sau thu hoạch.</p>
+            <div class="spec-table">
+              <div class="spec-row"><span>Kích cỡ</span><span>500–800g / 800–1200g</span></div>
+              <div class="spec-row"><span>Đóng gói</span><span>20kg/thùng carton</span></div>
+              <div class="spec-row"><span>Bảo quản</span><span>−18°C, HSD 18 tháng</span></div>
+            </div>
+            <a href="#" class="btn btn-primary product-cta" data-nav="order">Yêu cầu báo giá</a>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-media">
+            <svg viewBox="0 0 100 60" fill="none"><path d="M20 40c8-20 52-20 60 0" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="26" r="8" stroke="currentColor" stroke-width="1.4"/></svg>
+          </div>
+          <div class="product-body">
+            <h3>Cá tra tẩm bột</h3>
+            <p class="desc">Fillet cắt miếng, tẩm bột chiên xù, đông lạnh sẵn sàng chế biến nhanh cho nhà hàng.</p>
+            <div class="spec-table">
+              <div class="spec-row"><span>Kích cỡ</span><span>80–100g / miếng</span></div>
+              <div class="spec-row"><span>Đóng gói</span><span>500g túi bán lẻ</span></div>
+              <div class="spec-row"><span>Bảo quản</span><span>−18°C, HSD 12 tháng</span></div>
+            </div>
+            <a href="#" class="btn btn-primary product-cta" data-nav="order">Yêu cầu báo giá</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THÔNG TIN / BLOG ================= -->
+  <section id="blog">
+    <div class="section-pad wrap">
+      <div class="section-head">
+        <p class="eyebrow">Thông tin & tin tức</p>
+        <h2>Câu chuyện từ vùng nuôi và thị trường xuất khẩu</h2>
+        <p>Cập nhật quy trình sản xuất, tiêu chuẩn chất lượng và tin tức ngành thuỷ sản mỗi ngày.</p>
+      </div>
+
+      <div class="blog-grid">
+        <article class="blog-card">
+          <div class="blog-media"></div>
+          <div class="blog-body">
+            <div class="blog-date">22 Tháng 7, 2026</div>
+            <h3>Quy trình cấp đông IQF giữ trọn độ tươi của cá tra</h3>
+            <p>Tìm hiểu vì sao cấp đông nhanh trong 4 giờ giúp giữ nguyên kết cấu thịt cá sau chế biến.</p>
+            <a href="#" class="blog-read">Đọc tiếp →</a>
+          </div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-media" style="background:linear-gradient(150deg,#1B8A93,#E2A335)"></div>
+          <div class="blog-body">
+            <div class="blog-date">18 Tháng 7, 2026</div>
+            <h3>Cá tra Việt Nam mở rộng thị phần tại thị trường EU</h3>
+            <p>Sản lượng xuất khẩu sang châu Âu tăng trưởng nhờ đáp ứng các tiêu chuẩn ASC và BRC.</p>
+            <a href="#" class="blog-read">Đọc tiếp →</a>
+          </div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-media" style="background:linear-gradient(150deg,#0B3B53,#1B8A93)"></div>
+          <div class="blog-body">
+            <div class="blog-date">10 Tháng 7, 2026</div>
+            <h3>Tiêu chuẩn ASC là gì và vì sao vùng nuôi cần đạt chứng nhận?</h3>
+            <p>Giải thích các tiêu chí môi trường và trách nhiệm xã hội trong nuôi trồng thuỷ sản bền vững.</p>
+            <a href="#" class="blog-read">Đọc tiếp →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIÊN HỆ ================= -->
+  <section id="contact">
+    <div class="section-pad wrap">
+      <div class="section-head">
+        <p class="eyebrow">Liên hệ</p>
+        <h2>Kết nối với đội ngũ xuất khẩu</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Cá Tra Ngon Lành</h3>
+          <p style="color:var(--ink-soft); font-size:0.94rem;">Nhà máy chế biến &amp; kho lạnh đạt chuẩn xuất khẩu tại Đồng bằng sông Cửu Long.</p>
+          <ul class="contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><strong>Địa chỉ nhà máy</strong><span>Khu công nghiệp thuỷ sản, TP. Cần Thơ, Việt Nam</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8 9.9a16 16 0 006 6l1.4-1.3a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.8 2.1z"/></svg>
+              <div><strong>Hotline xuất khẩu</strong><span>+84 292 123 4567</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+              <div><strong>Email</strong><span>export@catrangonlanh.vn</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <div><strong>Giờ làm việc</strong><span>Thứ 2 – Thứ 7, 8:00 – 17:30</span></div>
+            </li>
+          </ul>
+          <div class="map-box">Bản đồ nhà máy (đang cập nhật)</div>
+        </div>
+
+        <div class="form-card">
+          <h3 style="margin-bottom:6px;">Gửi tin nhắn cho chúng tôi</h3>
+          <p style="color:var(--ink-soft); font-size:0.88rem; margin-bottom:22px;">Đội ngũ kinh doanh sẽ phản hồi trong vòng 24 giờ làm việc.</p>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="cName">Họ và tên <span class="req">*</span></label>
+                <input type="text" id="cName" name="name" required>
+              </div>
+              <div class="field">
+                <label for="cEmail">Email <span class="req">*</span></label>
+                <input type="email" id="cEmail" name="email" required>
+              </div>
+            </div>
+            <div class="form-row full">
+              <div class="field">
+                <label for="cMessage">Nội dung <span class="req">*</span></label>
+                <textarea id="cMessage" name="message" required placeholder="Bạn cần hỗ trợ điều gì?"></textarea>
+              </div>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary">Gửi tin nhắn</button>
+              <span class="form-note">Không chia sẻ thông tin của bạn với bên thứ ba.</span>
+            </div>
+            <div class="form-success" id="contactSuccess">Đã gửi thành công! Chúng tôi sẽ liên hệ lại với bạn sớm.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ĐẶT HÀNG ================= -->
+  <section id="order">
+    <div class="section-pad wrap">
+      <div class="section-head">
+        <p class="eyebrow">Đặt hàng</p>
+        <h2>Điền thông tin để nhận báo giá xuất khẩu</h2>
+        <p>Vui lòng cung cấp đầy đủ thông tin, đội ngũ kinh doanh sẽ liên hệ xác nhận đơn hàng và điều khoản giao nhận trong 24 giờ.</p>
+      </div>
+
+      <div class="form-card" style="max-width:760px;">
+        <form id="orderForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="oName">Họ và tên <span class="req">*</span></label>
+              <input type="text" id="oName" name="name" required>
+            </div>
+            <div class="field">
+              <label for="oCompany">Công ty / Đơn vị</label>
+              <input type="text" id="oCompany" name="company">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="oPhone">Số điện thoại <span class="req">*</span></label>
+              <input type="tel" id="oPhone" name="phone" required>
+            </div>
+            <div class="field">
+              <label for="oEmail">Email <span class="req">*</span></label>
+              <input type="email" id="oEmail" name="email" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="oProduct">Sản phẩm quan tâm <span class="req">*</span></label>
+              <select id="oProduct" name="product" required>
+                <option value="">Chọn sản phẩm</option>
+                <option>Cá tra fillet trắng</option>
+                <option>Cá tra cắt khúc</option>
+                <option>Cá tra nguyên con</option>
+                <option>Cá tra tẩm bột</option>
+                <option>Khác / cần tư vấn</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="oQty">Số lượng dự kiến (tấn) <span class="req">*</span></label>
+              <input type="number" id="oQty" name="quantity" min="1" required>
+            </div>
+          </div>
+
+          <div class="form-row full">
+            <div class="field">
+              <label for="oAddress">Địa chỉ giao hàng / cảng nhận <span class="req">*</span></label>
+              <input type="text" id="oAddress" name="address" required>
+            </div>
+          </div>
+
+          <div class="form-row full">
+            <div class="field">
+              <label for="oNote">Ghi chú thêm</label>
+              <textarea id="oNote" name="note" placeholder="Quy cách đóng gói, thời gian giao hàng mong muốn..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">Gửi đơn đặt hàng</button>
+            <span class="form-note">Chúng tôi sẽ gửi báo giá qua email trong 24 giờ.</span>
+          </div>
+          <div class="form-success" id="orderSuccess">Đã nhận đơn đặt hàng! Chúng tôi sẽ liên hệ với bạn để xác nhận trong thời gian sớm nhất.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Cá Tra Ngon Lành</div>
+        <p>Xuất khẩu cá tra đông lạnh đạt chuẩn quốc tế, đồng hành cùng vùng nuôi bền vững tại Đồng bằng sông Cửu Long.</p>
+      </div>
+      <div>
+        <h4>Điều hướng</h4>
+        <ul>
+          <li><a href="#" data-nav="home">Trang chủ</a></li>
+          <li><a href="#" data-nav="products">Sản phẩm</a></li>
+          <li><a href="#" data-nav="blog">Thông tin</a></li>
+          <li><a href="#" data-nav="contact">Liên hệ</a></li>
+          <li><a href="#" data-nav="order">Đặt hàng</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Liên hệ nhanh</h4>
+        <ul>
+          <li>export@catrangonlanh.vn</li>
+          <li>+84 292 123 4567</li>
+          <li>TP. Cần Thơ, Việt Nam</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cá Tra Ngon Lành. Bảo lưu mọi quyền.</span>
+      <span>Thiết kế cho hoạt động xuất khẩu thuỷ sản bền vững.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Navigation between "pages" (sections) ----
+  const navLinks = document.querySelectorAll('[data-nav]');
+  const sections = document.querySelectorAll('main > section');
+  const primaryNav = document.getElementById('primaryNav');
+  const menuToggle = document.getElementById('menuToggle');
+
+  function showSection(id){
+    sections.forEach(s => s.classList.toggle('active', s.id === id));
+    document.querySelectorAll('nav.primary-nav a').forEach(a => {
+      a.classList.toggle('active', a.dataset.nav === id);
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    primaryNav.classList.remove('open');
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      showSection(link.dataset.nav);
+    });
+  });
+
+  menuToggle.addEventListener('click', () => {
+    primaryNav.classList.toggle('open');
+  });
+
+  // ---- Form handling (client-side only — no backend connected yet) ----
+  function handleFormSubmit(formId, successId){
+    const form = document.getElementById(formId);
+    const success = document.getElementById(successId);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+      success.classList.add('show');
+      form.reset();
+      setTimeout(() => success.classList.remove('show'), 6000);
+    });
+  }
+  handleFormSubmit('contactForm', 'contactSuccess');
+  handleFormSubmit('orderForm', 'orderSuccess');
+</script>
+
+</body>
+</html>
